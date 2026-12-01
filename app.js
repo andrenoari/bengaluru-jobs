@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sept","Oct","Nov","Dec"];
 let JOBS=[],filtered=[],shown=0;
 const PAGE=80;
-let state={q:"",dom:"",exp:"",sort:"new"};
+let state={q:"",dom:"",exp:"",ty:"",sort:"new"};
 
 function parseHash(){
   try{
@@ -10,6 +10,7 @@ function parseHash(){
     if(h.has("q"))state.q=h.get("q");
     if(h.has("d"))state.dom=h.get("d");
     if(h.has("e"))state.exp=h.get("e");
+    if(h.has("t"))state.ty=h.get("t");
     if(h.get("s")==="a")state.sort="a";
   }catch(e){}
 }
@@ -18,6 +19,7 @@ function pushHash(){
   if(state.q)h.set("q",state.q);
   if(state.dom)h.set("d",state.dom);
   if(state.exp)h.set("e",state.exp);
+  if(state.ty)h.set("t",state.ty);
   if(state.sort==="a")h.set("s","a");
   const s=h.toString();
   history.replaceState(null,"",s?("&#"+s):location.pathname+location.search);
@@ -34,13 +36,13 @@ function matchQ(j){
   const hay=(j.c+" "+j.r).toLowerCase();
   return q.split(/\s+/).every(t=>hay.includes(t));
 }
-function baseFiltered(){return JOBS.filter(j=>(!state.exp||j.e===state.exp)&&matchQ(j));}
+function baseFiltered(){return JOBS.filter(j=>(!state.exp||j.e===state.exp)&&(!state.ty||j.ty===state.ty)&&matchQ(j));}
 function apply(){
   filtered=baseFiltered().filter(j=>!state.dom||j.d===state.dom);
   if(state.sort==="new")filtered.sort((a,b)=>(b.t||"").localeCompare(a.t||""));
   else filtered.sort((a,b)=>a.c.localeCompare(b.c)||(a.r||"").localeCompare(b.r||""));
   const fresh=new Set();
-  if(state.sort==="new"&&!state.q&&!state.dom&&!state.exp){
+  if(state.sort==="new"&&!state.q&&!state.dom&&!state.exp&&!state.ty){
     for(const j of filtered){ if(j.t){const d=new Date(j.t+"T00:00:00"); if((Date.now()-d)/864e5<=7)fresh.add(j.u);} else break; }
   }
   shown=0;
@@ -107,6 +109,29 @@ function buildDomMenu(entries,total){
   mk("All domains","",total);
   for(const [v,n] of entries)mk(esc(v),v,n);
 }
+function buildTyMenu(entries,total){
+  const panel=$("#tyPanel");panel.innerHTML="";
+  let i=0;
+  const mk=(label,value,count)=>{
+    const b=document.createElement("button");
+    b.type="button";b.setAttribute("role","option");
+    b.className="dditem"+(state.ty===value?" on":"");
+    b.style.setProperty("--i",i++);
+    if(value&&count===0)b.disabled=true;
+    b.innerHTML='<span>'+label+'</span>'+(count!=null?'<small>'+count.toLocaleString()+'</small>':'');
+    b.onclick=()=>{state.ty=state.ty===value?"":value;sync();closeTy();};
+    panel.appendChild(b);
+  };
+  mk("All types","",total);
+  for(const [v,n] of entries)mk(esc(v),v,n);
+}
+function updateTyBtn(){
+  $("#tyBtn").innerHTML=state.ty?esc(state.ty):'All types';
+  $("#tyBtn").classList.toggle("on",!!state.ty);
+}
+const tyWrap=$("#tyDD");
+function openTy(){tyWrap.classList.add("open");$("#tyBtn").setAttribute("aria-expanded","true");}
+function closeTy(){tyWrap.classList.remove("open");$("#tyBtn").setAttribute("aria-expanded","false");}
 function updateDomBtn(){
   $("#domBtn").innerHTML=state.dom?esc(state.dom):'All domains';
   $("#domBtn").classList.toggle("on",!!state.dom);
@@ -123,6 +148,9 @@ function sync(){
   buildExpChips(topEntries(exps));
   buildDomMenu(topEntries(doms),base.length);
   updateDomBtn();
+  const tys={};for(const j of base)if(j.ty)tys[j.ty]=(tys[j.ty]||0)+1;
+  buildTyMenu(topEntries(tys),base.length);
+  updateTyBtn();
   $("#sort").textContent=state.sort==="new"?"Newest":"A–Z";
   apply();
 }
@@ -130,10 +158,12 @@ $("#q").addEventListener("input",e=>{state.q=e.target.value;sync();});
 $("#sort").addEventListener("click",()=>{state.sort=state.sort==="new"?"a":"new";sync();});
 $("#domBtn").addEventListener("click",e=>{e.stopPropagation();ddWrap.classList.contains("open")?closeDom():openDom();});
 document.addEventListener("click",e=>{if(ddWrap.classList.contains("open")&&!ddWrap.contains(e.target))closeDom();});
+$("#tyBtn").addEventListener("click",e=>{e.stopPropagation();tyWrap.classList.contains("open")?closeTy():openTy();});
+document.addEventListener("click",e=>{if(tyWrap.classList.contains("open")&&!tyWrap.contains(e.target))closeTy();});
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus();}
   if(e.key==="Escape"){
-    closeDom();
+    closeDom();closeTy();
     if(document.activeElement===$("#q")){state.q="";$("#q").value="";sync();$("#q").blur();}
   }
 });
