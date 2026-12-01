@@ -22,7 +22,7 @@ function pushHash(){
   if(state.ty)h.set("t",state.ty);
   if(state.sort==="a")h.set("s","a");
   const s=h.toString();
-  history.replaceState(null,"",s?("&#"+s):location.pathname+location.search);
+  history.replaceState(null,"",s?("#"+s):location.pathname+location.search);
 }
 function fmtDate(iso){
   if(!iso)return"";
