@@ -148,7 +148,8 @@ function sync(){
   buildExpChips(topEntries(exps));
   buildDomMenu(topEntries(doms),base.length);
   updateDomBtn();
-  const tys={};for(const j of base)if(j.ty)tys[j.ty]=(tys[j.ty]||0)+1;
+  const tyBase=JOBS.filter(j=>(!state.dom||j.d===state.dom)&&(!state.exp||j.e===state.exp)&&matchQ(j));
+  const tys={};for(const j of tyBase)if(j.ty)tys[j.ty]=(tys[j.ty]||0)+1;
   buildTyMenu(topEntries(tys),base.length);
   updateTyBtn();
   $("#sort").textContent=state.sort==="new"?"Newest":"A–Z";
