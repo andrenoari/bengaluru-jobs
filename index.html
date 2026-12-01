@@ -25,7 +25,10 @@
       <button id="sort" class="ghost" type="button" title="Toggle sort">Newest</button>
     </div>
     <div class="chips" id="expChips" aria-label="Experience filter"></div>
-    <div class="chips chips-domains" id="domChips" aria-label="Domain filter"></div>
+    <div class="dd" id="domDD">
+      <button id="domBtn" class="ddbtn" type="button" aria-haspopup="listbox" aria-expanded="false">All domains</button>
+      <div class="ddpanel" id="domPanel" role="listbox" aria-label="Domains"></div>
+    </div>
   </div>
 
   <p class="count" id="count" aria-live="polite"></p>
