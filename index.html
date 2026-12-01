@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengaluru Jobs — 3,331 open roles</title>
+<meta name="description" content="3,331 curated Bengaluru jobs across 408 companies. Search and filter by domain, experience and company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23E8442E'/><path d='M9 22L16 9l7 13' stroke='%23F6F3ED' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="eyebrow">Bengaluru · 408 companies · curated by Iris</p>
+    <h1>3,331 open&nbsp;roles<span class="dot">.</span></h1>
+    <p class="sub">One page. Search it, filter it, apply directly on the company's posting. Sheet updated 27 Nov 2026.</p>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="bar-row">
+      <input id="q" type="search" placeholder='Search roles or companies — press /' autocomplete="off" spellcheck="false">
+      <button id="sort" class="ghost" type="button" title="Toggle sort">Newest</button>
+    </div>
+    <div class="chips" id="expChips" aria-label="Experience filter"></div>
+    <div class="chips chips-domains" id="domChips" aria-label="Domain filter"></div>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <section id="list" class="list"></section>
+  <div id="sentinel" class="sentinel"></div>
+  <div id="empty" class="empty" hidden>
+    <p class="empty-big">Nothing matches.</p>
+    <p class="empty-sub">Try fewer words, or clear a filter.</p>
+  </div>
+</main>
+<footer>
+  <p>Data from the <a href="https://docs.google.com/spreadsheets/d/182mCYN2zibLJToZ3fDRYc-Ki0dFesZ0jD0EBHlsFzpk" target="_blank" rel="noopener">Iris Bengaluru sheet</a> · built by Fo</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
