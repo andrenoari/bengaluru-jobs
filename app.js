@@ -49,16 +49,29 @@ function apply(){
   $("#count").textContent=filtered.length.toLocaleString()+" roles";
   $("#empty").hidden=filtered.length>0;
 }
+function metaBits(j,fresh){
+  const bits=[];
+  const push=(v,cls)=>{if(v==null)return;const t=String(v).trim().toLowerCase();if(!t||bits.some(b=>b.t===t))return;bits.push({t,html:'<span class="tag'+(cls?" "+cls:"")+'">'+esc(String(v).trim())+'</span>'});};
+  push(j.c);push(j.loc);push(j.ty);push(j.e);
+  if(j.sal&&/\d/.test(j.sal))push(j.sal);
+  if(j.t)push(fmtDate(j.t),fresh.has(j.u)?"dated":"");
+  return bits.map(b=>b.html).join("");
+}
 function renderMore(fresh){
   const frag=document.createDocumentFragment();
   const slice=filtered.slice(shown,shown+PAGE);
   for(const j of slice){
-    const a=document.createElement("a");
-    a.className="row";a.href=j.u||"#";a.target="_blank";a.rel="noopener";
-    const meta=[];
-    if(j.e)meta.push('<span class="tag">'+esc(j.e)+"</span>");
-    if(j.t)meta.push('<span class="tag'+(fresh.has(j.u)?" dated":"")+'">'+fmtDate(j.t)+"</span>");
-    a.innerHTML='<span class="role">'+esc(j.r||"")+'</span><span class="go">\u2197</span><span class="subrow"><span class="co">'+esc(j.c||"")+'</span>'+meta.join("")+'</span>';
+    const a=document.createElement("article");
+    a.className="row";a.tabIndex=0;
+    const det=[];
+    if(j.desc)det.push('<p class="jd">'+esc(j.desc)+'</p>');
+    if(j.sk&&j.sk.length)det.push('<p class="dline">skills: '+j.sk.map(esc).join(" \u00b7 ")+'</p>');
+    if(j.edu)det.push('<p class="dline">education: '+esc(j.edu)+'</p>');
+    if(j.u)det.push('<a class="golink" href="'+esc(j.u)+'" target="_blank" rel="noopener">apply on iris \u2197</a>');
+    a.innerHTML='<span class="role">'+esc(j.r||"")+'</span><span class="go">+</span><span class="subrow">'+metaBits(j,fresh)+'</span><div class="det"><div>'+(det.join("")||'<p class="jd">no extra details listed for this one.</p>')+'</div></div>';
+    const toggle=()=>a.classList.toggle("open");
+    a.addEventListener("click",e=>{if(e.target.closest("a"))return;toggle();});
+    a.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===a){e.preventDefault();toggle();}});
     frag.appendChild(a);
   }
   $("#list").appendChild(frag);

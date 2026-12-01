@@ -38,13 +38,24 @@ h1{font-size:17px;font-weight:500;margin-top:12px;letter-spacing:-.01em}
 .count{margin-top:30px;font-size:12px;color:var(--muted)}
 .count::before{content:"— ";color:var(--faint)}
 .list{margin-top:12px}
-.row{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-width:0}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;min-width:0;cursor:pointer}
+.row:focus-visible{outline:none}
+.row:focus-visible .role{color:var(--accent)}
 .subrow{grid-column:1/-1;display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;font-size:11.5px;color:var(--muted);margin-top:3px;min-width:0}
 .subrow>span+span::before{content:"·";margin-right:14px;color:var(--faint)}
 .tag{white-space:nowrap}
 .dated{color:var(--accent)}
 .role{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.go{color:var(--faint);font-size:12px}
+.go{color:var(--faint);font-size:14px;line-height:1;transition:transform .3s cubic-bezier(.16,1,.3,1),color .15s}
+.row.open .go{transform:rotate(45deg);color:var(--accent)}
+.det{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.16,1,.3,1)}
+.row.open .det{grid-template-rows:1fr}
+.det>div{overflow:hidden;min-height:0}
+.det p.jd{margin-top:12px;font-size:12.5px;line-height:1.75;color:#3E3C35;max-width:64ch}
+.det .dline{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.det .golink{display:inline-block;margin:14px 0 2px;font-size:12.5px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.det>div>*{opacity:0;transform:translateY(-3px);transition:opacity .26s ease .09s,transform .32s cubic-bezier(.16,1,.3,1) .09s}
+.row.open .det>div>*{opacity:1;transform:none}
 .row:hover .role,.row:hover .go,.row:focus-visible .role{color:var(--accent)}
 .row:focus-visible{outline:none}
 .row:hover .role{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
