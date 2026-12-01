@@ -58,7 +58,7 @@ function renderMore(fresh){
     const meta=[];
     if(j.e)meta.push('<span class="tag">'+esc(j.e)+"</span>");
     if(j.t)meta.push('<span class="tag'+(fresh.has(j.u)?" dated":"")+'">'+fmtDate(j.t)+"</span>");
-    a.innerHTML='<span class="co">'+esc(j.c||"")+'</span><span class="role">'+esc(j.r||"")+'</span><span class="meta">'+meta.join("")+'</span><span class="apply">Apply</span>';
+    a.innerHTML='<span class="role">'+esc(j.r||"")+'</span><span class="go">\u2197</span><span class="subrow"><span class="co">'+esc(j.c||"")+'</span>'+meta.join("")+'</span>';
     frag.appendChild(a);
   }
   $("#list").appendChild(frag);
@@ -96,6 +96,7 @@ function buildDomMenu(entries,total){
 }
 function updateDomBtn(){
   $("#domBtn").innerHTML=state.dom?esc(state.dom):'All domains';
+  $("#domBtn").classList.toggle("on",!!state.dom);
 }
 const ddWrap=$("#domDD");
 function openDom(){ddWrap.classList.add("open");$("#domBtn").setAttribute("aria-expanded","true");}
